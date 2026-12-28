@@ -30,6 +30,7 @@ from typing import TypedDict
 SPAMHAUS_BASE: str = "https://www.spamhaus.org/drop/"
 VETTER_BASE: str = "https://vetter.sh/lists/"
 IPV64_BASE: str = "https://ipv64.net/blocklists/unifi/"
+FIREHOL_BASE: str = "https://raw.githubusercontent.com/firehol/blocklist-ipsets/refs/heads/master/"
 
 USER_AGENT: str = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -43,6 +44,10 @@ SOURCES: frozendict[str, tuple[tuple[str, str, str], ...]] = frozendict({
         ("spamhaus", "drop_v4.json", "dropv4.ipset"),
         ("plain", f"{VETTER_BASE}vetter-all-7d.v4.txt", "dropv4.ipset"),
         ("plain", f"{IPV64_BASE}ipv64_blocklist_v4_spamhaus_drop.txt", "dropv4.ipset"),
+        ("plain", f"{FIREHOL_BASE}bruteforceblocker.ipset", "dropv4.ipset"),
+        ("plain", f"{FIREHOL_BASE}firehol_level1.netset", "dropv4.ipset"),
+        ("plain", f"{FIREHOL_BASE}firehol_level2.netset", "dropv4.ipset"),
+        ("plain", f"{FIREHOL_BASE}firehol_level3.netset", "dropv4.ipset"),
     ),
     "v6": (
         ("spamhaus", "drop_v6.json", "dropv6.ipset"),
