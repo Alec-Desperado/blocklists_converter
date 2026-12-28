@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.15"
       - name: Convert DROP lists
-        run: python convert.py
+        run: python converter.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
